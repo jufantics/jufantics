@@ -46,6 +46,11 @@
   }
   const ready=()=>bootPromise||(bootPromise=boot().catch(error=>{bootPromise=null;throw error}));
   async function signIn(email,password){await ready();const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;return refresh()}
+  async function sendMagicLink(email){
+    await ready();
+    const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:accountUrl,shouldCreateUser:true}});
+    if(error)throw error;
+  }
   async function signOut(){if(!client)return;const {error}=await client.auth.signOut();if(error)throw error;state=null;emit()}
   async function signUp(displayName,email,password){
     await ready();
@@ -64,6 +69,6 @@
   async function adminSetSubscription(userId,plan,status,paymentAmount,verificationReference){
     await ready();const {data,error}=await client.rpc('jufantics_admin_set_subscription',{target_user:userId,target_plan:plan,target_status:status,payment_amount:paymentAmount,verification_reference:verificationReference});if(error)throw error;return data;
   }
-  window.JufanticsRemoteAuth={configured,ready,refresh,signIn,signOut,signUp,resetPassword,updatePassword,addChildProfile,removeChildProfile,requestPlan,listAccounts,adminSetSubscription,snapshot:()=>state,client:()=>client};
+  window.JufanticsRemoteAuth={configured,ready,refresh,signIn,sendMagicLink,signOut,signUp,resetPassword,updatePassword,addChildProfile,removeChildProfile,requestPlan,listAccounts,adminSetSubscription,snapshot:()=>state,client:()=>client};
   ready().catch(error=>document.dispatchEvent(new CustomEvent('jufantics:remote-auth-error',{detail:error})));
 })();

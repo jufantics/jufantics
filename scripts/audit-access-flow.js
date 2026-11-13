@@ -10,6 +10,10 @@ const base = process.env.JUFANTICS_BASE_URL || 'http://127.0.0.1:8765';
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, serviceWorkers: 'block' });
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
+  await page.route('**/auth-supabase.js*', route => route.fulfill({
+    contentType: 'application/javascript; charset=utf-8',
+    body: `window.JufanticsRemoteAuth={configured:true,snapshot:()=>null,ready:async()=>null,sendMagicLink:async email=>{window.__magicEmail=email}};`
+  }));
   const result = {};
 
   await page.goto(`${base}/mundo-cuentos/index.html#biblioteca`, { waitUntil: 'domcontentloaded' });
@@ -22,10 +26,16 @@ const base = process.env.JUFANTICS_BASE_URL || 'http://127.0.0.1:8765';
 
   await page.locator('#launchAccess a[href="cuenta.html"]').click();
   await page.waitForLoadState('domcontentloaded');
-  await page.locator('#remoteLoginForm').waitFor({ state: 'visible' });
-  result.loginFormVisible = await page.locator('#remoteLoginForm').isVisible();
-  result.createAccountVisible = await page.locator('#showRegister').isVisible();
-  result.recoveryButtonVisible = await page.locator('#showRecovery').isVisible();
+  await page.locator('#magicLinkForm').waitFor({ state: 'visible' });
+  result.emailOnlyFormVisible = await page.locator('#magicLinkForm').isVisible();
+  result.magicEmailVisible = await page.locator('#magicEmail').isVisible();
+  result.freeMonthCopyVisible = (await page.locator('.account-panel').textContent()).includes('mes gratuito');
+  result.passwordFallbackPresent = await page.locator('#remoteLoginForm').count() === 1;
+  result.recoveryButtonPresent = await page.locator('#showRecovery').count() === 1;
+  await page.locator('#magicEmail').fill('prueba@example.com');
+  await page.locator('#magicLinkForm button[type="submit"]').click();
+  await page.waitForFunction(() => window.__magicEmail === 'prueba@example.com');
+  result.magicLinkSubmitted = (await page.locator('#magicLinkStatus').textContent()).includes('Revisa tu correo');
 
   await page.goto(`${base}/mundo-cuentos/cuenta.html?accion=recuperar`, { waitUntil: 'domcontentloaded' });
   await page.locator('#remoteRecoveryForm').waitFor({ state: 'visible' });

@@ -34,6 +34,7 @@ create table if not exists public.households (
   total_paid_pen numeric(8,2) not null default 0,
   starts_at timestamptz not null default now(),
   expires_at timestamptz not null,
+  trial_granted_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint household_plan_limit check (
@@ -95,6 +96,9 @@ begin
   insert into public.profiles(user_id,role,display_name)
   values(new.id,'adult',coalesce(new.raw_user_meta_data->>'display_name',''))
   on conflict(user_id) do nothing;
+  insert into public.households(owner_user_id,plan,profile_limit,status,regular_price_pen,discount_pen,total_paid_pen,starts_at,expires_at,trial_granted_at)
+  values(new.id,'monthly',1,'active',9.90,9.90,0,now(),now()+interval '1 month',now())
+  on conflict(owner_user_id) do nothing;
   return new;
 end;
 $$;
@@ -187,4 +191,3 @@ on conflict(id) do update set public=false;
 drop policy if exists premium_stories_read on storage.objects;
 create policy premium_stories_read on storage.objects for select to authenticated
 using (bucket_id='premium-stories' and public.jufantics_has_active_access());
-
