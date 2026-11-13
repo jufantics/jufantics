@@ -41,6 +41,28 @@ const base = process.env.JUFANTICS_BASE_URL || 'http://127.0.0.1:8765';
   await page.locator('#remoteRecoveryForm').waitFor({ state: 'visible' });
   result.directRecoveryVisible = await page.locator('#remoteRecoveryForm').isVisible();
 
+  if (['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) {
+    const reviewContext = await browser.newContext({ serviceWorkers: 'block' });
+    const reviewPage = await reviewContext.newPage();
+    await reviewPage.goto(`${base}/mundo-cuentos/cuenta.html`, { waitUntil: 'domcontentloaded' });
+    await reviewPage.locator('#testAccountForm').waitFor({ state: 'visible' });
+    await reviewPage.locator('#accountAdult').fill('Auditoría JUFANTICS');
+    await reviewPage.locator('#accountEmail').fill('auditoria@jufantics.local');
+    await reviewPage.locator('#accountReader').fill('Lector');
+    await reviewPage.locator('#accountPin').fill('2026');
+    await reviewPage.locator('#accountCode').fill('JUFANTICS-PRUEBA-100');
+    await reviewPage.locator('#accountConfirm').check();
+    await reviewPage.locator('#testAccountForm button[type="submit"]').click();
+    await reviewPage.locator('.account-status').waitFor({ state: 'visible' });
+    result.localReviewAccountActive = (await reviewPage.locator('.account-status').textContent()).includes('Cuenta activa');
+    await reviewPage.goto(`${base}/mundo-cuentos/index.html#biblioteca`, { waitUntil: 'domcontentloaded' });
+    await reviewPage.waitForFunction(() => document.querySelectorAll('[data-owned-story]').length === 15);
+    await reviewPage.evaluate(() => openOwnedStory('cueva-de-cristal'));
+    await reviewPage.waitForURL('**/lector-cuento.html?cuento=cueva-de-cristal');
+    result.localPremiumStoryOpened = true;
+    await reviewContext.close();
+  }
+
   console.log(JSON.stringify(result, null, 2));
   if (Object.values(result).some(value => value === false || value == null || value === '')) process.exitCode = 1;
   await browser.close();

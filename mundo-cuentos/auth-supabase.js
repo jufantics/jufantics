@@ -1,6 +1,7 @@
 (function(){
   const config=window.JUFANTICS_AUTH_CONFIG||{};
-  const configured=Boolean(config.enabled&&config.supabaseUrl&&config.publishableKey);
+  const localReviewHost=location.hostname==='127.0.0.1'||location.hostname==='localhost';
+  const configured=Boolean(config.enabled&&config.supabaseUrl&&config.publishableKey&&!localReviewHost);
   let client=null,state=null,bootPromise=null,recoveryMode=false;
   const accountUrl=config.accountUrl||new URL('cuenta.html',location.href).href.split('#')[0];
   const moduleUrl=document.currentScript?.src||new URL('auth-supabase.js',location.href).href;
