@@ -96,7 +96,7 @@
     </section>
   </main>
 
-  <script src="voice-latina.js"></script><script src="auth-config.public.js?v=20261105-1"></script><script src="auth-supabase.js?v=20261105-1"></script><script src="access-control.js?v=20261105-1"></script><script>
+  <script src="voice-latina.js"></script><script src="auth-config.public.js?v=20261125-1"></script><script src="auth-supabase.js?v=20261105-1"></script><script src="access-control.js?v=20261105-1"></script><script>
     const params=new URLSearchParams(location.search);const normalizeAge=value=>{if(['3-5','6-8','9-12','13-16'].includes(value))return value;const nums=String(value||'').match(/\d+/g)?.map(Number)||[6,8],middle=(nums[0]+(nums[1]??nums[0]))/2;return middle<=5?'3-5':middle<=8.5?'6-8':middle<=12?'9-12':'13-16'};let age=normalizeAge(params.get('edad')||'6-8');const cuento=params.get('cuento')||'cerditos';let storyData=null;
     const ageCopy={
       '3-5':'Escuchar, crear y armar una escena con ayuda de una persona adulta.',

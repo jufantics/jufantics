@@ -27,12 +27,12 @@ window.CATALOG_COVERS={
   "LPC-LAT-006": {
     "src": "assets/catalogo-60/LPC-LAT-006.jpg",
     "isbn": "9786070128783",
-    "provider": "Open Library"
+    "provider": "Archivo local LIBROS"
   },
   "LPC-LAT-007": {
     "src": "assets/catalogo-60/LPC-LAT-007.jpg",
     "isbn": "9786124299728",
-    "provider": "Open Library"
+    "provider": "Archivo local LIBROS"
   },
   "LPC-LAT-008": {
     "src": "assets/catalogo-60/LPC-LAT-008.jpg",
@@ -133,5 +133,10 @@ window.CATALOG_COVERS={
     "src": "assets/catalogo-60/LPC-INT-018.jpg",
     "isbn": "9788417910143",
     "provider": "cached"
+  },
+  "LPC-INT-020": {
+    "src": "assets/catalogo-60/LPC-INT-020.jpg",
+    "isbn": "9788466372053",
+    "provider": "Archivo local LIBROS"
   }
 };

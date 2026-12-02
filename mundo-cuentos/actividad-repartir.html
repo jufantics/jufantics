@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JUFANTICS · Repartimos en equipo</title>
+  <style>
+    :root{--navy:#142b52;--purple:#6546b4;--lav:#f2ecff;--gold:#f4bd4f;--ink:#252447;--cream:#fffaf0;--ok:#147346;--bad:#a73939}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fffaf0,#eef7f5 60%,#f2ecff)}header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px max(18px,5vw);background:#fff;border-bottom:1px solid #ddd3eb;position:sticky;top:0;z-index:2}header strong{font:800 22px Georgia,serif;color:var(--navy)}nav{display:flex;gap:8px;flex-wrap:wrap}a,button{font:800 14px Arial,sans-serif;border:0;border-radius:14px;padding:11px 15px;cursor:pointer;text-decoration:none}a{color:var(--navy);background:var(--lav)}main{max-width:1050px;margin:auto;padding:28px 18px 50px}.hero{background:linear-gradient(135deg,var(--navy),#44347c);color:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.hero h1{font:800 clamp(32px,6vw,55px) Georgia,serif;margin:5px 0}.hero p{font-size:17px;line-height:1.55;max-width:700px}.mascot{font-size:72px;background:#fff;border-radius:24px;padding:14px}.stages{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}.stage{background:#fff;border:2px solid #ddd3eb;color:var(--navy)}.stage.active{background:var(--navy);color:#fff;border-color:var(--navy)}.card{background:#fff;border:1px solid #ded5ea;border-radius:25px;padding:25px;box-shadow:0 18px 45px #24345a12}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#87651b}.card h2{font:800 clamp(27px,4vw,42px) Georgia,serif;color:var(--navy);margin:7px 0}.problem{font-size:19px;line-height:1.5}.groups{display:grid;grid-template-columns:repeat(var(--columns,3),minmax(100px,1fr));gap:14px;margin:22px 0}.group{min-height:150px;padding:13px;border:3px dashed #bba9e2;border-radius:20px;background:#faf7ff;display:flex;align-content:flex-start;justify-content:center;gap:7px;flex-wrap:wrap}.token{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe5a1,var(--gold) 55%,#d88a19);box-shadow:0 4px 0 #c97914;display:grid;place-items:center;font-size:20px}.answers{display:flex;gap:10px;flex-wrap:wrap}.answer{min-width:58px;background:var(--lav);color:var(--navy);border:2px solid transparent;font-size:18px}.answer:hover,.answer:focus{border-color:var(--purple)}.feedback{margin-top:18px;padding:15px;border-radius:14px;background:#f5f2fa;font-weight:800;min-height:50px}.feedback.ok{background:#e7f6ed;color:var(--ok)}.feedback.bad{background:#fff0f0;color:var(--bad)}.next{display:none;margin-top:16px;background:var(--gold);color:var(--navy)}.next.show{display:inline-block}.note{margin-top:20px;padding:14px 18px;border-left:4px solid var(--gold);background:#fff5d8;border-radius:12px;font-size:14px}@media(max-width:650px){.hero{grid-template-columns:1fr}.mascot{display:none}.groups{grid-template-columns:1fr 1fr}.group{min-height:120px}header{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header><strong>JUFANTICS</strong><nav><a href="index.html#inicio">⌂ Inicio</a><a href="index.html#biblioteca">📚 Biblioteca</a><a href="index.html#experiencias">🧩 Actividades</a></nav></header>
+  <main>
+    <section class="hero"><div><div class="eyebrow" style="color:#ffd77d">Matemática visual · 6–9 años</div><h1>Repartimos en equipo</h1><p>Agrupa objetos en partes iguales y descubre la división mirando, contando y probando. No hay cronómetro ni puntajes.</p></div><div class="mascot" aria-hidden="true">🧺</div></section>
+    <div id="stages" class="stages" aria-label="Progreso"></div>
+    <section class="card" aria-live="polite">
+      <div class="eyebrow" id="mission">Misión 1</div><h2 id="title"></h2><p id="problem" class="problem"></p>
+      <div id="groups" class="groups"></div>
+      <p><strong>¿Cuántos objetos recibe cada grupo?</strong></p><div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback">Observa los grupos y elige una respuesta.</div><button id="next" class="next" type="button">Siguiente misión →</button>
+    </section>
+    <p class="note"><strong>Actividad original JUFANTICS.</strong> Inspirada en el objetivo pedagógico de repartir y agrupar; no reproduce las páginas, consignas ni dibujos del material de referencia.</p>
+  </main>
+  <script>
+    const challenges=[
+      {total:12,groups:3,label:'semillas',icon:'🌱',question:'Reparte 12 semillas en 3 macetas iguales.'},
+      {total:16,groups:4,label:'estrellas',icon:'⭐',question:'Reparte 16 estrellas entre 4 cielos.'},
+      {total:18,groups:3,label:'conchas',icon:'🐚',question:'Reparte 18 conchas en 3 canastas.'},
+      {total:20,groups:5,label:'hojas',icon:'🍃',question:'Reparte 20 hojas entre 5 equipos.'}
+    ];
+    let current=0;
+    const el=id=>document.getElementById(id);
+    function render(){
+      const item=challenges[current],answer=item.total/item.groups;
+      el('stages').innerHTML=challenges.map((_,i)=>`<button class="stage ${i===current?'active':''}" type="button" data-stage="${i}">Misión ${i+1}</button>`).join('');
+      el('mission').textContent=`Misión ${current+1} de ${challenges.length}`;el('title').textContent='Partes iguales';el('problem').textContent=item.question;
+      el('groups').style.setProperty('--columns',Math.min(item.groups,5));
+      el('groups').innerHTML=Array.from({length:item.groups},()=>`<div class="group" aria-label="Grupo con ${answer} ${item.label}">${Array.from({length:answer},()=>`<span class="token" aria-hidden="true">${item.icon}</span>`).join('')}</div>`).join('');
+      const choices=[answer,Math.max(1,answer-1),answer+2,item.groups].filter((v,i,a)=>a.indexOf(v)===i).sort(()=>.5-Math.random());
+      el('answers').innerHTML=choices.map(value=>`<button class="answer" type="button" data-answer="${value}">${value}</button>`).join('');
+      el('feedback').className='feedback';el('feedback').textContent='Observa los grupos y elige una respuesta.';el('next').className='next';
+      document.querySelectorAll('[data-answer]').forEach(button=>button.onclick=()=>check(Number(button.dataset.answer),answer,item));
+      document.querySelectorAll('[data-stage]').forEach(button=>button.onclick=()=>{current=Number(button.dataset.stage);render()});
+    }
+    function check(value,answer,item){const box=el('feedback');if(value===answer){box.className='feedback ok';box.textContent=`¡Bien observado! ${item.total} ÷ ${item.groups} = ${answer}. Cada grupo recibe ${answer} ${item.label}.`;el('next').className='next show'}else{box.className='feedback bad';box.textContent='Todavía no. Cuenta los objetos de un solo grupo y vuelve a intentar.'}}
+    el('next').onclick=()=>{current=(current+1)%challenges.length;render()};render();
+  </script>
+</body>
+</html>

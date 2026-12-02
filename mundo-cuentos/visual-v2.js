@@ -131,7 +131,7 @@
     if(!main||document.getElementById('experiencias'))return;
     const section=document.createElement('section');
     section.id='experiencias';section.className='page';
-    section.innerHTML=`<div class="v2-heading"><div><div class="eyebrow">Después de leer</div><h2>La historia continúa contigo.</h2><p class="lead">Elige una propuesta. Ninguna es obligatoria y no hay puntajes ni rachas.</p></div>${ageBar()}</div><iframe id="experienceFrame" class="v2-activity-frame" title="Experiencias interactivas JUFANTICS" src="experiencias.html?edad=${encodeURIComponent(currentAge)}&cuento=cerditos"></iframe>`;
+    section.innerHTML=`<div class="v2-heading"><div><div class="eyebrow">Después de leer</div><h2>La historia continúa contigo.</h2><p class="lead">Elige una propuesta. Ninguna es obligatoria y no hay puntajes ni rachas.</p></div>${ageBar()}</div><article class="v4-policy"><strong>Nueva actividad matemática:</strong> reparte objetos en grupos iguales y descubre la división con apoyo visual. <a class="btn alt" href="actividad-repartir.html">Abrir «Repartimos en equipo»</a></article><iframe id="experienceFrame" class="v2-activity-frame" title="Experiencias interactivas JUFANTICS" src="experiencias.html?edad=${encodeURIComponent(currentAge)}&cuento=cerditos"></iframe>`;
     const footer=main.querySelector('.footer');
     if(footer)main.insertBefore(section,footer);else main.appendChild(section);
   }

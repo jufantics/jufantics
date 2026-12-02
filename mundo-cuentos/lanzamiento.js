@@ -130,14 +130,24 @@
     const family=document.getElementById('familia');
     const section=document.createElement('section');
     section.id='dominio-publico';section.className='page';
-    section.innerHTML='<div class="public-domain-hero"><div><div class="eyebrow">Biblioteca clásica en preparación</div><h2>Historias que podemos volver a contar con una voz propia.</h2><p class="lead">Estas obras originales son candidatas de dominio público en Perú. Cada edición JUFANTICS tendrá texto adaptado, ilustraciones, narración, música y actividades propias.</p></div><img src="assets/clasicos/biblioteca-clasica-hero.png" alt="Un libro abierto despliega montañas, bosque, mar y mundos de imaginación"></div><div class="v4-policy"><strong>Importante:</strong> que la obra original sea de dominio público no autoriza copiar una traducción, portada, ilustración, audio o edición moderna. Cada archivo se revisa antes de publicarse.</div><div id="publicDomainGrid" class="public-domain-grid" aria-live="polite"></div>';
+    section.innerHTML='<div class="public-domain-hero"><div><div class="eyebrow">Biblioteca clásica en preparación</div><h2>Historias que podemos volver a contar con una voz propia.</h2><p class="lead">Estas obras originales y relatos tradicionales son candidatos para nuevas adaptaciones JUFANTICS. Cada edición tendrá texto, ilustraciones, narración y actividades propias.</p></div><img src="assets/clasicos/biblioteca-clasica-hero.png" alt="Un libro abierto despliega montañas, bosque, mar y mundos de imaginación"></div><div class="v4-policy"><strong>Importante:</strong> que una obra original sea de dominio público o un relato sea tradicional no autoriza copiar una traducción, portada, ilustración, audio o edición moderna. Cada archivo se revisa antes de publicarse.</div><div id="publicDomainGrid" class="public-domain-grid" aria-live="polite"></div><dialog id="classicDetailDialog" class="classic-detail-dialog"><button class="launch-close" type="button" aria-label="Cerrar">×</button><div id="classicDetailBody"></div></dialog>';
     main.insertBefore(section,family||main.querySelector('.footer'));
     const nav=document.querySelector('.nav');
     const button=document.createElement('button');button.dataset.page='dominio-publico';button.textContent='Clásicos';button.onclick=()=>go('dominio-publico');
     nav.insertBefore(button,nav.querySelector('[data-page="familia"]')||null);
     try{
       const items=await fetch('dominio-publico.json').then(response=>response.json());
-      document.getElementById('publicDomainGrid').innerHTML=items.map((item,index)=>`<article><div class="public-domain-thumb"><img src="assets/clasicos/biblioteca-clasica-hero.png" alt="Referencia visual editorial para ${esc(item.title)}" style="object-position:${20+(index%3)*30}% center"></div><span>${esc(item.origin)}</span><h3>${esc(item.title)}</h3><p>${esc(item.author)} · ${esc(item.life)}</p><small>${esc(item.route)}</small><b>Adaptación JUFANTICS en preparación</b></article>`).join('');
+      const grid=document.getElementById('publicDomainGrid');
+      grid.innerHTML=items.map((item,index)=>`<article class="${item.cover?'classic-featured':''}"><div class="public-domain-thumb"><img loading="lazy" src="${esc(item.cover||'assets/clasicos/biblioteca-clasica-hero.png')}" alt="Ilustración editorial original para ${esc(item.title)}" style="object-position:${item.cover?'center':`${20+(index%3)*30}% center`}"></div><span>${esc(item.origin)}${item.age?` · ${esc(item.age)}`:''}</span><h3>${esc(item.title)}</h3><p>${esc(item.author)} · ${esc(item.life)}</p><small>${esc(item.route)}</small><b>Adaptación JUFANTICS en preparación</b>${item.summary?`<button type="button" class="btn alt classic-detail-button" data-classic-index="${index}">Ver propuesta</button>`:''}</article>`).join('');
+      const dialog=document.getElementById('classicDetailDialog');
+      const body=document.getElementById('classicDetailBody');
+      dialog.querySelector('.launch-close').addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+      grid.querySelectorAll('.classic-detail-button').forEach(button=>button.addEventListener('click',()=>{
+        const item=items[Number(button.dataset.classicIndex)];
+        body.innerHTML=`<div class="classic-detail-layout"><img src="${esc(item.cover)}" alt="Portada original propuesta para ${esc(item.title)}"><div><div class="eyebrow">${esc(item.origin)} · ${esc(item.age||'Edad por definir')}</div><h2>${esc(item.title)}</h2><p><strong>${esc(item.author)}</strong></p><p>${esc(item.summary)}</p><div class="v4-policy"><strong>Procedencia y derechos:</strong> ${esc(item.provenance)}</div><p class="classic-status">Estado: adaptación editorial en preparación. Todavía no es un libro completo ni está habilitada su lectura.</p></div></div>`;
+        dialog.showModal();
+      }));
     }catch(error){document.getElementById('publicDomainGrid').textContent='El catálogo clásico no pudo cargarse.'}
   }
 
