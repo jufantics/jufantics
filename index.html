@@ -625,6 +625,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:3.5rem 5% 0}
       </div>
     </div>
 
+    <div class="nx-card" onclick="nxAbrir('mi-amado-peru',99,'Mi amado Perú · El viaje de Mateo')">
+      <img class="nx-cover" loading="lazy" src="https://jufantics.github.io/jufantics/assets/cuentos/mi-amado-peru/portada.jpg" alt="Mi amado Perú · El viaje de Mateo" onerror="this.style.opacity='0'">
+      <div class="nx-shade"></div><span class="nx-badge">Aventura cultural · Perú</span>
+      <div class="nx-foot"><div class="nx-card-title">Mi amado Perú · El viaje de Mateo</div>
+        <div class="nx-btns">
+          <button class="nx-btn-leer" onclick="event.stopPropagation();nxAbrir('mi-amado-peru',99,'Mi amado Perú · El viaje de Mateo')">📖 Leer</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 </section>
@@ -876,7 +886,7 @@ function envMail(){var d=getForm();var s=encodeURIComponent('Pedido JUFANTICS �
     if(window.jufAudio)window.jufAudio.stop();
     elImg.classList.add('nx-fade');
     setTimeout(function(){
-      var cacheVersion=story==='nico-comic'?'?v=20261012-nico-pagina11':story==='escuadron-verde'?'?v=20261021-escuadron-verde':'';
+      var cacheVersion=story==='mi-amado-peru'?'?v=20261206-mateo':story==='nico-comic'?'?v=20261012-nico-pagina11':story==='escuadron-verde'?'?v=20261021-escuadron-verde':'';
       var src='assets/cuentos/'+story+'/pagina-'+n+'.jpg'+cacheVersion;
       var tmp=new Image();
       tmp.onload=function(){if(version!==loadVersion)return;elImg.src=src;elImg.alt=elTitle.textContent+' — página '+n;elImg.classList.remove('nx-fade');page=n;imprint.hidden=!(n===1&&imprintStories.indexOf(story)!==-1);titlePage.hidden=!(n===1&&story==='juancito-medicina-del-viento');showBackcover(n);elImg.hidden=!imprint.hidden||!titlePage.hidden||!backcover.hidden;sync();if(window.jufAudio)window.jufAudio.page(story,page,total);};
@@ -911,8 +921,11 @@ function envMail(){var d=getForm();var s=encodeURIComponent('Pedido JUFANTICS �
 
   window.nxAbrir=nxAbrir;
   window.nxQuiero=function(titulo){var msg='Hola 👋 Vi el cuento "'+titulo+'" en JUFANTICS y quiero uno así 💛\n\nNombre del niño:\nEdad:\nGustos:\nMensaje:';window.open('https://wa.me/51992786715?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');};
-  if(new URLSearchParams(window.location.search).get('cuento')==='aventura-ninja'){
+  var cuentoInicial=new URLSearchParams(window.location.search).get('cuento');
+  if(cuentoInicial==='aventura-ninja'){
     window.setTimeout(function(){nxAbrir('aventura-ninja',7,'El Mapa del Sensei — Misión de Facundo');},120);
+  }else if(cuentoInicial==='mi-amado-peru'){
+    window.setTimeout(function(){nxAbrir('mi-amado-peru',99,'Mi amado Perú · El viaje de Mateo');},120);
   }
 }());
 </script>
