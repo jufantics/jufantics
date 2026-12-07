@@ -109,8 +109,20 @@
       '9-12':'Imagina una cuarta casa. Explica su material, su ventaja y el problema que podría enfrentar.',
       '13-16':'Reescribe la decisión de uno de los hermanos. ¿Cómo cambiaría el conflicto y qué nueva idea dejaría la historia?'
     };
+    const mateoAgeCopy={
+      '3-5':'Nombra un lugar del viaje, elige un color y cuenta qué te gustaría observar allí.',
+      '6-8':'Ordena el viaje de Mateo: costa, sierra y selva. Escucha, señala y elige una acción para cuidar el Perú.',
+      '9-12':'Compara dos regiones del viaje de Mateo y explica qué paisaje, persona o tradición cambia su manera de mirar el Perú.',
+      '13-16':'Analiza cómo el viaje transforma la idea de identidad de Mateo y sustenta tu interpretación con dos escenas del libro.'
+    };
+    const mateoCreativeCopy={
+      '3-5':'Dibuja tu lugar favorito del Perú y cuéntale a Jufántico qué ves allí.',
+      '6-8':'Diseña una postal de costa, sierra o selva: incluye un paisaje, una tradición y una forma de cuidarlo.',
+      '9-12':'Crea un diario de viaje de tres entradas. En cada una compara paisaje, cultura y una decisión responsable.',
+      '13-16':'Escribe una reflexión argumentada: ¿amar un país significa conocerlo, cuidarlo o ambas cosas? Usa evidencias del relato.'
+    };
     function speak(text){if(!text)return;JufanticsVoice.speak(text,{rate:.87,pitch:1.03})}
-    function setAge(next){age=next;document.querySelectorAll('[data-age]').forEach(b=>b.classList.toggle('active',b.dataset.age===age));document.getElementById('ageNote').textContent=ageCopy[age];document.getElementById('ninjaTrack').classList.toggle('hidden',age!=='6-8');document.getElementById('creativeTrack').classList.toggle('hidden',age==='6-8');document.getElementById('critiqueTab').classList.toggle('hidden',age!=='13-16');if(creativeCopy[age])document.getElementById('creativePrompt').textContent=creativeCopy[age]}
+    function setAge(next){age=next;document.querySelectorAll('[data-age]').forEach(b=>b.classList.toggle('active',b.dataset.age===age));const isMateo=cuento==='mi-amado-peru-el-viaje-de-mateo';document.getElementById('ageNote').textContent=(isMateo?mateoAgeCopy:ageCopy)[age];document.getElementById('ninjaTrack').classList.toggle('hidden',age!=='6-8'||isMateo);document.getElementById('creativeTrack').classList.toggle('hidden',age==='6-8'&&!isMateo);document.getElementById('critiqueTab').classList.toggle('hidden',age!=='13-16');const prompt=(isMateo?mateoCreativeCopy:creativeCopy)[age];if(prompt)document.getElementById('creativePrompt').textContent=prompt}
     document.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>setAge(b.dataset.age));
     document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==b.dataset.tab))});
     function celebrate(target){const r=target.getBoundingClientRect();['✨','⭐','💜','✦','🌟'].forEach((s,i)=>{const e=document.createElement('span');e.className='spark';e.textContent=s;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+scrollY)+'px';e.style.setProperty('--x',((i-2)*38)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),950)})}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Lee y escucha Mi amado Perú · El viaje de Mateo con el lector JUFANTICS.">
+  <title>Mi amado Perú · El viaje de Mateo | JUFANTICS</title>
+  <link rel="stylesheet" href="rio-cuento.css">
+</head>
+<body>
+  <header class="rio-topbar">
+    <a class="rio-brand" href="index.html#biblioteca"><img src="logo.jpg" alt="JUFANTICS"><span>JUFANTICS</span></a>
+    <nav aria-label="Navegación del cuento"><a href="index.html#biblioteca">← Biblioteca</a><a href="index.html#inicio">Inicio</a></nav>
+  </header>
+  <main class="rio-shell">
+    <section class="rio-intro">
+      <div><span class="rio-pill">Lectura protegida · Audio incluido</span><h1>Mi amado Perú <em>El viaje de Mateo</em></h1><p>Una aventura por la costa, los Andes y la selva para leer, escuchar y conversar en familia.</p></div>
+      <img src="jufantico_canon.png" alt="Jufántico acompaña la lectura">
+    </section>
+    <section class="rio-reader" aria-label="Lector de Mi amado Perú">
+      <div class="rio-page-wrap"><div class="rio-page-heading"><span id="pageLabel">Portada</span><strong id="pageProgress">1 / 99</strong></div><img id="pageImage" src="assets/cuentos/mi-amado-peru/pagina-1.jpg" alt="Portada de Mi amado Perú" draggable="false"></div>
+      <aside class="rio-controls"><div><span class="rio-kicker">Lectura protegida en pantalla</span><h2 id="readerTitle">Mi amado Perú · El viaje de Mateo</h2><p>Las páginas no se descargan. Puedes avanzar, ampliar la lectura y escuchar cada página con una voz en español disponible en tu dispositivo.</p></div>
+        <div class="rio-nav-buttons"><button id="prevPage" type="button">← Anterior</button><label for="pageNumber">Página<input id="pageNumber" type="number" min="1" max="99" value="1" inputmode="numeric"></label><button id="nextPage" type="button">Siguiente →</button></div>
+        <div class="rio-progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <section class="rio-audio" aria-labelledby="audioTitle"><h3 id="audioTitle">🎧 Escuchar la lectura</h3><label for="voiceSelect">Voz en español<select id="voiceSelect" aria-label="Elegir voz para la lectura"><option>Cargando voces…</option></select></label><div class="rio-audio-buttons"><button class="primary" id="listenPage" type="button">🔊 Escuchar página</button><button id="pauseVoice" type="button">⏸ Pausar</button><button id="stopVoice" type="button">■ Detener</button></div><label class="rio-continuous"><input id="continuousReading" type="checkbox"> Continuar automáticamente con la siguiente página</label><p id="readerStatus" class="rio-status" role="status" aria-live="polite">Lista para escuchar esta página.</p></section>
+        <details class="rio-transcript"><summary>Ver el texto accesible de esta página</summary><div id="pageText"></div></details><p class="rio-note">JUFANTICS — Lectura en pantalla con narración seleccionable. Conserva los créditos y derechos de la edición.</p>
+      </aside>
+    </section>
+    <nav class="rio-bottom-nav" aria-label="Navegación inferior"><a href="experiencias.html?cuento=mi-amado-peru-el-viaje-de-mateo&edad=9-12">🧩 Actividades por edad</a><a href="index.html#biblioteca">📚 Volver a la biblioteca</a><a href="index.html#inicio">⌂ Inicio</a><button id="backToTop" type="button">↑ Volver arriba</button></nav>
+  </main>
+  <script src="voice-latina.js"></script><script src="mateo-cuento.js"></script>
+</body>
+</html>

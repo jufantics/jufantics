@@ -102,7 +102,7 @@
     search.addEventListener('input',filter);genre.addEventListener('change',filter);
   }
 
-  window.openOwnedStory=slug=>{location.href=slug==='rio-un-lugar-cerquita'?'rio-cuento.html':'lector-cuento.html?cuento='+encodeURIComponent(slug)};
+  window.openOwnedStory=slug=>{location.href=slug==='rio-un-lugar-cerquita'?'rio-cuento.html':slug==='mi-amado-peru-el-viaje-de-mateo'?'mateo-cuento.html':'lector-cuento.html?cuento='+encodeURIComponent(slug)};
   window.openOwnedActivities=(slug,age)=>{location.href='experiencias.html?cuento='+encodeURIComponent(slug)+'&edad='+encodeURIComponent(age)};
 
   async function loadOwnedStories(){
