@@ -2,7 +2,7 @@
   const params=new URLSearchParams(location.search);
   const slug=params.get('cuento')||'aventura-ninja';
   const $=id=>document.getElementById(id);
-  const catalogUrl=new URL('cuentos-propios.json?v=repair-20261111-2',location.href);
+  const catalogUrl=new URL('cuentos-propios.json?v=mateo-20261206',location.href);
   const stories=await fetch(catalogUrl,{cache:'reload'}).then(response=>response.json());
   const story=stories.find(item=>item.slug===slug)||stories[0];
   await window.JufanticsAccess?.prepare?.(story);

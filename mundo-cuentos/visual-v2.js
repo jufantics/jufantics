@@ -109,7 +109,7 @@
     const shelf=document.querySelector('.v2-library');
     if(!shelf||shelf.querySelector('[data-owned-story]'))return;
     try{
-      const stories=await fetch('cuentos-propios.json').then(response=>response.json());
+      const stories=await fetch('cuentos-propios.json?v=mateo-20261206',{cache:'reload'}).then(response=>response.json());
       stories.sort((a,b)=>Number(Boolean(b.free))-Number(Boolean(a.free))).forEach(story=>{
         const article=document.createElement('article');
         article.className='v2-book owned-story';

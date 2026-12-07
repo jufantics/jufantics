@@ -208,6 +208,22 @@
     "movement": "Abre los brazos como alas, respira y realiza un vuelo lento hacia un lugar seguro."
   },
   {
+    "slug": "mi-amado-peru-el-viaje-de-mateo",
+    "challenge": "Recorre el Perú con Mateo e identifica un paisaje, una tradición y una acción de cuidado que quieras recordar.",
+    "title": "Mi amado Perú · El viaje de Mateo",
+    "subtitle": "Un recorrido ilustrado por la identidad, la memoria y los paisajes del Perú",
+    "genre": "Aventura cultural",
+    "age": "6-12",
+    "pages": 99,
+    "access": "premium",
+    "contentRoot": "assets/cuentos",
+    "keywords": ["Mateo", "Perú", "costa", "sierra", "selva", "cultura", "viaje"],
+    "sequence": ["Mateo inicia un viaje para conocer su país", "Descubre paisajes, historias y tradiciones", "Comprende que amar el Perú también significa cuidarlo"],
+    "question": "¿Qué descubre Mateo durante su recorrido por el Perú?",
+    "answer": "Que el Perú reúne paisajes, culturas y memorias diversas que merecen ser conocidas y cuidadas.",
+    "movement": "Traza con las manos un mapa imaginario del Perú y elige un lugar que te gustaría visitar."
+  },
+  {
     "slug": "rio-un-lugar-cerquita",
     "challenge": "Describe un hogar seguro usando tres elementos: un lugar, una forma de cuidado y una compañía.",
     "title": "Río — Un lugar cerquita",

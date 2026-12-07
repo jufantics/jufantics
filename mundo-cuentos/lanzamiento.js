@@ -112,7 +112,7 @@
       new MutationObserver(lockPremiumCards).observe(shelf,{childList:true,subtree:true});
     }
     const note=document.querySelector('.v2-shelf-note');
-    if(note)note.innerHTML='<h3>Una biblioteca cuidada, no una carpeta de descargas</h3><p>Los cuentos propios se leen dentro de la experiencia JUFANTICS. Los tres cerditos, Río y Dino Mordelones son gratuitos; los otros trece cuentos se habilitan con una cuenta familiar activa. Los libros de terceros solo aparecen como referencias editoriales mientras se verifican derechos.</p><div class="v2-audit"><span>3 experiencias gratuitas</span><span>13 cuentos premium</span><span>0 libros de terceros publicados</span></div>';
+    if(note)note.innerHTML='<h3>Una biblioteca cuidada, no una carpeta de descargas</h3><p>Los cuentos propios se leen dentro de la experiencia JUFANTICS. Los tres cerditos, Río y Dino Mordelones son gratuitos; los otros catorce cuentos se habilitan con una cuenta familiar activa. Los libros de terceros solo aparecen como referencias editoriales mientras se verifican derechos.</p><div class="v2-audit"><span>3 experiencias gratuitas</span><span>14 cuentos premium</span><span>0 libros de terceros publicados</span></div>';
     const intro=document.querySelector('#biblioteca .v4-policy');
     if(intro)intro.innerHTML='<strong>Lectura en pantalla.</strong> Los libros no incluyen descarga. Puedes conservar únicamente tus dibujos, textos, diplomas y creaciones propias.';
     const ownStories=document.querySelector('.v2-featured-book .v2-book-body p');
