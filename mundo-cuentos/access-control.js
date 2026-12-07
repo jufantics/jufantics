@@ -8,9 +8,13 @@
     return date;
   }
   function hasActiveAccount(){
+    const value=account();
+    // Solo se usa cuando la persona eligió explícitamente la prueba local.
+    if(sessionStorage.getItem('jufantics_force_local')==='1'&&value?.status==='active-test'){
+      const expiry=expiresAt(value);if(!expiry||expiry.getTime()>Date.now())return true;
+    }
     if(window.JufanticsRemoteAuth?.configured)return Boolean(window.JufanticsRemoteAuth.snapshot()?.hasAccess);
-    const value=account();if(value?.status!=='active-test')return false;
-    const expiry=expiresAt(value);return !expiry||expiry.getTime()>Date.now();
+    return false;
   }
   const tier=story=>story?.access||(story?.free?'free':'premium');
   const canOpen=story=>tier(story)==='free'||hasActiveAccount();
@@ -20,7 +24,7 @@
   ]);
   const prepare=async story=>{
     if(tier(story)==='free')return true;
-    if(!window.JufanticsRemoteAuth?.configured)return hasActiveAccount();
+    if(!window.JufanticsRemoteAuth?.configured||sessionStorage.getItem('jufantics_force_local')==='1')return hasActiveAccount();
     try{await waitLimit(window.JufanticsRemoteAuth.ready())}
     catch(error){document.dispatchEvent(new CustomEvent('jufantics:remote-auth-error',{detail:error}))}
     return hasActiveAccount();

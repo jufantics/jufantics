@@ -70,6 +70,6 @@
   async function adminSetSubscription(userId,plan,status,paymentAmount,verificationReference){
     await ready();const {data,error}=await client.rpc('jufantics_admin_set_subscription',{target_user:userId,target_plan:plan,target_status:status,payment_amount:paymentAmount,verification_reference:verificationReference});if(error)throw error;return data;
   }
-  window.JufanticsRemoteAuth={configured,ready,refresh,signIn,sendMagicLink,signOut,signUp,resetPassword,updatePassword,addChildProfile,removeChildProfile,requestPlan,listAccounts,adminSetSubscription,snapshot:()=>state,client:()=>client};
+  window.JufanticsRemoteAuth={configured,localFirst:Boolean(config.localFirst),ready,refresh,signIn,sendMagicLink,signOut,signUp,resetPassword,updatePassword,addChildProfile,removeChildProfile,requestPlan,listAccounts,adminSetSubscription,snapshot:()=>state,client:()=>client};
   ready().catch(error=>document.dispatchEvent(new CustomEvent('jufantics:remote-auth-error',{detail:error})));
 })();

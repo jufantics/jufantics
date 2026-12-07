@@ -4,5 +4,7 @@ window.JUFANTICS_AUTH_CONFIG={
   supabaseUrl:'https://ogxmjednyfuzphtznzlr.supabase.co',
   publishableKey:'sb_publishable_IQjgEGVXfG8SdfF79NFEAA_6RbjIT7W',
   accountUrl:'https://jufantics.github.io/jufantics/mundo-cuentos/cuenta.html',
-  enabled:true
+  enabled:true,
+  // Modo RAÍCES: permite iniciar la prueba local de forma explícita.
+  localFirst:true
 };
