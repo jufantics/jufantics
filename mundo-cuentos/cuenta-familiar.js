@@ -161,6 +161,7 @@
     const main=document.querySelector('main.container'),footer=main?.querySelector('.footer');if(!main)return;
     let section=document.getElementById('cuenta');if(!section){section=document.createElement('section');section.id='cuenta';section.className='page';main.insertBefore(section,footer||null)}
     const nav=document.querySelector('.nav');let button=nav?.querySelector('[data-page="cuenta"]');if(!button&&nav){button=document.createElement('button');button.dataset.page='cuenta';button.onclick=()=>go('cuenta');nav.appendChild(button)}
+    if(get()&&!sessionStorage.getItem('jufantics_use_remote'))sessionStorage.setItem('jufantics_force_local','1');
     render();document.addEventListener('jufantics:account-changed',updateNavigation);document.addEventListener('jufantics:remote-auth-changed',()=>{render();notify()});document.addEventListener('jufantics:remote-auth-error',event=>{const status=document.getElementById('remoteLoginStatus');if(status)status.textContent='El acceso sincronizado no responde. Puedes usar la prueba local RAÍCES en este navegador.'});
   }
   window.JufanticsAccount={get,active,hasAccess,isAdult,canPersonalize,remove,open:()=>go('cuenta'),requestAdult:chooseAdult};
