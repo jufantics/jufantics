@@ -9,6 +9,7 @@
     "pages": 7,
     "access": "premium",
     "contentRoot": "assets/cuentos",
+    "coverDir": "mi-amado-peru",
     "keywords": ["mapa", "sensei", "misión", "ninja", "aventura", "lectura"],
     "sequence": ["Facundo recibe una misión", "Sigue las pistas del mapa", "Descubre que leer también puede ser una aventura"],
     "question": "¿Qué convierte el aprendizaje de Facundo en una aventura?",
