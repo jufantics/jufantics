@@ -1,7 +1,7 @@
 (function(){
   const totalPages=99,$=id=>document.getElementById(id),synth=window.speechSynthesis;
   let page=Math.max(1,Math.min(Number(new URLSearchParams(location.search).get('pagina'))||1,totalPages)),texts={},token=0,paused=false;
-  const path=n=>`assets/cuentos/mi-amado-peru/pagina-${n}.jpg?v=20261206-mateo`;
+  const path=n=>`../assets/cuentos/mi-amado-peru/pagina-${n}.jpg?v=20261210-mateo`;
   function chunks(text){return (text||'').replace(/\s*\n\s*/g,' ').match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[]}
   function voice(){const value=$('voiceSelect').value;return (window.JufanticsVoice?.list?.()||[]).find(v=>`${v.name}|${v.lang}`===value)||window.JufanticsVoice?.choose?.()}
   function voices(){const all=(window.JufanticsVoice?.list?.()||[]).filter(v=>/^es\b/i.test(v.lang||''));const preferred=window.JufanticsVoice?.choose?.();$('voiceSelect').innerHTML='';(all.length?all:window.JufanticsVoice?.list?.()||[]).forEach(v=>{const o=document.createElement('option');o.value=`${v.name}|${v.lang}`;o.textContent=`${v.name} · ${v.lang}`;o.selected=v===preferred;$('voiceSelect').appendChild(o)})}
